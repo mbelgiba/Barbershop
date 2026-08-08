@@ -1,0 +1,14 @@
+{
+  "name": "style-barber",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "migrate:postgres": "node server/migrate-postgres.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.0"
+  }
+}
