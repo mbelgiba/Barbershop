@@ -1,6 +1,8 @@
 -- Выполнить один раз в Supabase → SQL Editor после postgres-schema.sql.
 -- Скрипт не дублирует базовые данные при повторном запуске.
 
+CREATE TABLE IF NOT EXISTS booking_services (booking_id BIGINT NOT NULL REFERENCES bookings(id) ON DELETE CASCADE, service_id BIGINT NOT NULL REFERENCES services(id), PRIMARY KEY (booking_id, service_id));
+
 INSERT INTO services (name, category, description, price, duration_min)
 SELECT 'Мужская стрижка', 'Стрижки', 'Форма, характер, точность', 1000, 45
 WHERE NOT EXISTS (SELECT 1 FROM services WHERE name = 'Мужская стрижка');
