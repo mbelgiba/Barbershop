@@ -20,9 +20,17 @@ export function migrate() {
     CREATE TABLE IF NOT EXISTS promotions (id INTEGER PRIMARY KEY, title TEXT NOT NULL, description TEXT, discount_percent INTEGER NOT NULL, promo_code TEXT UNIQUE, valid_from TEXT NOT NULL, valid_to TEXT NOT NULL, is_active INTEGER NOT NULL DEFAULT 1);
     CREATE TABLE IF NOT EXISTS notifications_log (id INTEGER PRIMARY KEY, client_id INTEGER NOT NULL REFERENCES clients(id), type TEXT NOT NULL, message TEXT NOT NULL, sent_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
     CREATE TABLE IF NOT EXISTS phone_verifications (id INTEGER PRIMARY KEY, phone TEXT NOT NULL, code_hash TEXT NOT NULL, expires_at TEXT NOT NULL, verified_at TEXT);
+    CREATE TABLE IF NOT EXISTS master_portfolio (id INTEGER PRIMARY KEY, master_id INTEGER NOT NULL REFERENCES masters(id) ON DELETE CASCADE, photo TEXT NOT NULL, caption TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+    CREATE TABLE IF NOT EXISTS master_time_off (id INTEGER PRIMARY KEY, master_id INTEGER NOT NULL REFERENCES masters(id) ON DELETE CASCADE, date_from TEXT NOT NULL, date_to TEXT NOT NULL, reason TEXT);
+    CREATE TABLE IF NOT EXISTS payment_intents (id INTEGER PRIMARY KEY, booking_id INTEGER NOT NULL REFERENCES bookings(id), amount INTEGER NOT NULL, provider TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', external_id TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+    CREATE TABLE IF NOT EXISTS client_offers (id INTEGER PRIMARY KEY, client_id INTEGER NOT NULL REFERENCES clients(id) ON DELETE CASCADE, title TEXT NOT NULL, promo_code TEXT, valid_to TEXT, is_used INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
   `);
   try { db.exec("ALTER TABLE bookings ADD COLUMN promo_code TEXT"); } catch {}
   try { db.exec("ALTER TABLE bookings ADD COLUMN discount_amount INTEGER NOT NULL DEFAULT 0"); } catch {}
+  try { db.exec("ALTER TABLE bookings ADD COLUMN cancel_reason TEXT"); } catch {}
+  try { db.exec("ALTER TABLE bookings ADD COLUMN client_note TEXT"); } catch {}
+  try { db.exec("ALTER TABLE promotions ADD COLUMN usage_limit INTEGER"); } catch {}
+  try { db.exec("ALTER TABLE promotions ADD COLUMN used_count INTEGER NOT NULL DEFAULT 0"); } catch {}
   if (!db.prepare('SELECT id FROM admins LIMIT 1').get()) seed();
 }
 

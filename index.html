@@ -18,7 +18,7 @@
   <header class="header container">
     <a class="brand" href="#top" aria-label="Style, на главную"><span class="brand-mark">S</span><span>STYLE<small>BARBER & BEAUTY</small></span></a>
     <nav class="nav"><a href="#services">Услуги</a><a href="#masters">Мастера</a><a href="#about">О нас</a></nav>
-    <div class="header-actions"><a class="location" href="https://go.2gis.com/B1uUR" target="_blank" rel="noreferrer">Актау</a><button class="button button-small open-booking">Записаться <span>↗</span></button></div>
+    <div class="header-actions"><a class="location" href="https://go.2gis.com/B1uUR" target="_blank" rel="noreferrer">Актау</a><button class="account-open">Мои записи</button><button class="button button-small open-booking">Записаться <span>↗</span></button></div>
   </header>
 
   <main id="top">
@@ -51,10 +51,11 @@
     <section class="booking-banner"><div class="container"><p class="eyebrow light"><span></span> Время для себя</p><h2>Готовы к новому<br><em>отражению?</em></h2><button class="button button-light open-booking">Выбрать время <span>→</span></button></div></section>
   </main>
 
-  <footer><div class="container footer-main"><a class="brand" href="#top"><span class="brand-mark">S</span><span>STYLE<small>BARBER & BEAUTY</small></span></a><div><p>3-й микрорайон, дом 3<br>Актау, Казахстан</p><a href="https://go.2gis.com/B1uUR" target="_blank" rel="noreferrer">Открыть карту ↗</a></div><div><p>Ежедневно<br><b>10:00 — 21:00</b></p></div><a class="footer-booking open-booking">Записаться <span>↗</span></a></div><div class="container footer-bottom"><span>© 2026 STYLE BARBER & BEAUTY</span><button id="adminOpen">Для администратора</button></div></footer>
+  <footer><div class="container footer-main"><a class="brand" href="#top"><span class="brand-mark">S</span><span>STYLE<small>BARBER & BEAUTY</small></span></a><div><p>3-й микрорайон, дом 3<br>Актау, Казахстан</p><a href="https://go.2gis.com/B1uUR" target="_blank" rel="noreferrer">Открыть карту ↗</a></div><div><p>Ежедневно<br><b>10:00 — 21:00</b></p></div><div><a class="footer-booking open-booking">Записаться <span>↗</span></a><button class="footer-account account-open">Мои записи</button></div></div><div class="container footer-bottom"><span>© 2026 STYLE BARBER & BEAUTY</span><button id="adminOpen">Для администратора</button></div></footer>
 
   <div class="modal" id="bookingModal" aria-hidden="true"><div class="modal-card booking-card"><button class="close" data-close>×</button><div class="booking-heading"><span class="step-number" id="stepNumber">01 / 03</span><h2 id="bookingTitle">Выберите услугу</h2><p id="bookingSubtitle">С чего начнём?</p></div><div id="bookingContent"></div><div class="booking-footer"><button class="back" id="backStep">← Назад</button><button class="button" id="nextStep" disabled>Продолжить <span>→</span></button></div></div></div>
   <div class="modal" id="adminModal" aria-hidden="true"><div class="modal-card admin-card"><button class="close" data-close>×</button><div class="admin-head"><div><p class="eyebrow"><span></span> Панель владельца</p><h2>Сегодня в Style</h2></div><button class="button button-small" id="exportBtn">Экспорт CSV</button></div><div class="stats"><div><span>Записей</span><strong id="bookingsTotal">0</strong></div><div><span>Выручка</span><strong id="revenueTotal">0 ₸</strong></div><div><span>Клиентов</span><strong id="clientsTotal">0</strong></div></div><div class="admin-list-title"><h3>Ближайшие записи</h3><button id="clearBookings">Очистить данные</button></div><div id="bookingList" class="booking-list"></div></div></div>
+  <div class="modal" id="accountModal" aria-hidden="true"><div class="modal-card account-card"><button class="close" data-account-close>×</button><div class="booking-heading"><p class="eyebrow"><span></span> Личный кабинет</p><h2>Ваши записи</h2><p id="accountSubtitle">Введите номер, указанный при записи.</p></div><div id="accountContent"></div></div></div>
   <script src="app.js"></script>
 </body>
 </html>
