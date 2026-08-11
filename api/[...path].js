@@ -41,6 +41,11 @@ export default async function handler(req, res) {
     const method = req.method;
     const body = () => parse(req);
 
+    if (method === 'GET' && path === '/api/health') {
+      const counts = await one('SELECT (SELECT COUNT(*) FROM services)::int services, (SELECT COUNT(*) FROM masters)::int masters, (SELECT COUNT(*) FROM schedule_slots)::int slots');
+      return json(res, 200, { ok: true, database: 'connected', ...counts, adminConfigured: Boolean(process.env.ADMIN_LOGIN && process.env.ADMIN_PASSWORD && process.env.JWT_SECRET) });
+    }
+
     if (method === 'POST' && path === '/api/auth/login') {
       const x = body(); const expected = process.env.ADMIN_PASSWORD || '';
       const valid = x.login === process.env.ADMIN_LOGIN && expected && same(x.password, expected);
